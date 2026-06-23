@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="x5-orientation" content="portrait">
+	<style>
+	.word {
+		font-size: 24px;
+		margin: 5px;
+		display: inline-block;
+		cursor: pointer;
+	}
+	.t-word {
+		font-size: 24px;
+		margin: 5px;
+		display: block;
+		cursor: pointer;
+	}
+	.vanishWord {
+		font-size: 24px;
+		margin: 5px;
+		display: none;
+		cursor: pointer;
+	}
+	.highlight {
+		background-color: yellow;
+	}
+	button {
+		margin: 5px;
+		padding: 10px 20px;
+		font-size:16 px;
+	}
+	.conceal {
+		display: none;
+	}
+	</style>
+	<title>AssembleTrain-A</title>
+</head>
+
+
+<body>
+
+
+	<div id="select_config_file" style="position: fixed;background-color: white">
+		<input type="file" id="select_config_file_input1" style="display:block">
+		<input type="radio" name="trainType" id="select_config_file_input2" value="listen" onchange="trainType='listen'"></input><label for="select_config_file_input2">listen</label>
+		<input type="radio" name="trainType" id="select_config_file_input3" value="translate" onchange="trainType='translate'"></input><label for="select_config_file_input3">translate</label>
+		<br><br>
+		<span style="display:block">
+		<button onclick="setConfig()">confirm</button>
+		<button onclick="setConfig_default()" >default</button>
+		</span>
+	</div>
+
+
+	<div id="console_div" style="position: fixed;background-color: white"  class="conceal">
+		<h1 id="console_div_h1">script</h1>
+		<textarea id="console_div_textarea_1" style="width:350px;height:350px"></textarea>
+		<textarea id="console_div_textarea_2" style="width:350px;height:350px" class="conceal"></textarea>
+		<span style="display:block">
+			<button onclick="executeCommand()">confirm</button>
+			<button onclick="switchCommand()">switch</button>
+			<button onclick="returnCommand()">return</button>
+		</span>
+	</div>
+
+	<div id="text_edit_div" style="position: fixed;background-color: white"  class="conceal">
+		<h1 id="text_edit_div_h1">script</h1>
+		<textarea id="text_edit_div_textarea_1" style="width:350px;height:350px"></textarea>
+		<textarea id="text_edit_div_textarea_2" style="width:350px;height:350px" class="conceal"></textarea>
+		<span style="display:block">
+			<button onclick="b1()">comma convert</button>
+			<button onclick="b2()">num list gen</button>
+			<button onclick="returnCommand()">return</button>
+		</span>
+	</div>
+
+
+	<div id="introductory_index">
+
+	</div>
+
+	<div id="train_page" class="conceal">
+		<div id="fix1" style="position: fixed;background-color: white" class="conceal">
+			<h1 id="fold1" status="Fold" onclick="fold()" >Fold</h1>
+			<div id="timeSpan">
+				<b id="timeSpan_b" onclick="changeSpeed()" speed="2000" style="margin-right:30px" >2000s</b>
+				<b id="language" onclick="changeLanguage()" language="ch" >ch</b>
+				<b style="margin-left:30px" onclick="f_return()">Return</b>	
+			</div>
+			<div id="districtSpan1">
+				<input type="radio" name="districtSpan" id="district11" value="D1" onchange="initDateOpt(this.value)"></input><label for="district11">D1</label>
+				<input type="radio" name="districtSpan" id="district12" value="D2" onchange="initDateOpt(this.value)"></input><label for="district12">D2</label>
+				<input type="radio" name="districtSpan" id="district13" value="D3" onchange="initDateOpt(this.value)"></input><label for="district13">D3</label>
+				<input type="radio" name="districtSpan" id="district14" value="D4" onchange="initDateOpt(this.value)"></input><label for="district14">D4</label>
+				<input type="radio" name="districtSpan" id="district15" value="D5" onchange="initDateOpt(this.value)"></input><label for="district15">D5</label>
+				<input type="radio" name="districtSpan" id="district16" value="D6" onchange="initDateOpt(this.value)"></input><label for="district16">D6</label>
+			</div>
+			<div id="dateOpt">
+
+			</div>
+			<div>
+				<button onclick="pauseSpeaking()">Pause</button>	
+			</div>
+		</div>
+
+
+		<div id="fix2" style="position: fixed;background-color: white" class="conceal">
+			<h1 id="fold2" onclick="fold()" >Fold</h1>
+			<div id="concealSpan">
+				<input type="radio" name="conceal" id="CH" value="CH" onchange="changeConceal(this.value);concealType=this.value"></input><label for="CH">CH</label>
+				<input type="radio" name="conceal" id="EN" value="EN" onchange="changeConceal(this.value);concealType=this.value"></input><label for="EN">EN</label>
+				<input type="radio" name="conceal" id="CH_EN" value="CH/EN" onchange="changeConceal(this.value);concealType=this.value"></input><label for="CH_EN">CH/EN</label>
+				<b style="margin-left:30px" onclick="f_return()">Return</b>	
+				<b style="margin-left:30px" onclick="revealOrPick()" id="revealOrPick_id">Reveal</b>	
+			</div>
+			<div id="districtSpan2">
+				<input type="radio" name="districtSpan" id="district21" value="D1" onchange="initLessonOpt(this.value)"></input><label for="district21">D1</label>
+				<input type="radio" name="districtSpan" id="district22" value="D2" onchange="initLessonOpt(this.value)"></input><label for="district22">D2</label>
+				<input type="radio" name="districtSpan" id="district23" value="D3" onchange="initLessonOpt(this.value)"></input><label for="district23">D3</label>
+				<input type="radio" name="districtSpan" id="district24" value="D4" onchange="initLessonOpt(this.value)"></input><label for="district24">D4</label>
+				<input type="radio" name="districtSpan" id="district25" value="D5" onchange="initLessonOpt(this.value)"></input><label for="district25">D5</label>
+				<input type="radio" name="districtSpan" id="district26" value="D6" onchange="initLessonOpt(this.value)"></input><label for="district26">D6</label>
+			</div>
+			<div id="lessonOpt">
+
+			</div>
+			<div>
+				<button onclick="pauseSpeaking()">Pause</button>	
+			</div>
+
+		</div>
+
+
+
+		<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+		<table id="word-container">
+		</table>
+	</div>
+
+
+<script src="CONFIG_PATH"></script>
+
+<script>
+selectedTopic=""
+
+
+timerId=0;
+wordOpts={}
+wordStr=[]
+words=[]
+district=""
+audioArr=[]
+index=0
+let concealType="CH/EN"
+trainType="listen"
+actAsReveal="true"
+
+
+function initPage(){
+		var introductoryIndexDiv=document.getElementById("introductory_index");
+		introductoryIndexDiv.innerHTML=""
+		var arr=[]
+		for (const key in global_config) {
+			var opt = document.createElement('h1');
+			opt.setAttribute("id",key);
+			opt.setAttribute("onclick","initPage2(this)");
+			opt.textContent = global_config[key]["title"]; 
+			opt.setAttribute("priority",global_config[key]["priority"]);
+			arr.push(opt);
+		}
+
+		arr.sort(function(a, b) { 
+			return parseInt(b.getAttribute("priority"))-parseInt(a.getAttribute("priority"));
+		});
+		
+		for (var i1=0;i1<arr.length;i1++) {
+			introductoryIndexDiv.appendChild(arr[i1]);
+		}
+
+
+		var toolOpt = document.createElement('h1');
+		toolOpt.setAttribute("id","editConsole");
+		toolOpt.setAttribute("onclick","openConsole()");
+		toolOpt.textContent = "console";
+        introductoryIndexDiv.appendChild(toolOpt);
+
+		toolOpt = document.createElement('h1');
+		toolOpt.setAttribute("id","textEdit");
+		toolOpt.setAttribute("onclick","openTextEditDiv()");
+		toolOpt.textContent = "text edit";
+        introductoryIndexDiv.appendChild(toolOpt);
+
+
+}
+
+
+
+function initPage2(obj){
+	document.getElementById("introductory_index").classList.add("conceal");
+	document.getElementById("train_page").classList.remove("conceal");
+
+	selectedTopic=obj.id
+
+	if(global_config[obj.id]["type"]=="W"){
+		document.getElementById("fix1").classList.remove("conceal");
+		wordOpts=global_config[obj.id]["context"]
+	}else if(global_config[obj.id]["type"]=="P"){
+		document.getElementById("fix2").classList.remove("conceal");
+		wordOpts=global_config[obj.id]["context"]
+
+		var lessonOptDiv=document.getElementById("lessonOpt");
+		for(var i1=1;i1<=60;i1++){
+			var radioLabel = document.createElement('label');
+			radioLabel.textContent = "L"+i1; 
+			radioLabel.setAttribute("id","label_lesson_"+i1);
+			radioLabel.setAttribute("style","display:none");
+			oinput = document.createElement("input")
+			oinput.setAttribute("type","radio");
+			oinput.setAttribute("name","lessonSpan");
+			oinput.setAttribute("id","lesson_"+i1);
+			oinput.setAttribute("value","L"+i1);
+			oinput.setAttribute("onchange","initContent(this.value)")
+			oinput.setAttribute("style","display:none");
+			radioLabel.setAttribute("for","lesson_"+i1);
+			lessonOptDiv.appendChild(oinput);
+			lessonOptDiv.appendChild(radioLabel);
+		}
+
+	}
+}
+
+	function revealOrPick(){
+		if(actAsReveal=="true"){
+			actAsReveal="false"
+			document.getElementById("revealOrPick_id").innerHTML='Pick'
+		}else{
+			actAsReveal="true"
+			document.getElementById("revealOrPick_id").innerHTML='Reveal'
+		}
+	}
+
+
+	function initDateOpt(value){
+		const wordContainer = document.getElementById("word-container");
+		wordContainer.innerHTML=""
+		const dateOpt = document.getElementById("dateOpt");
+		dateOpt.innerHTML=""
+        for(key in wordOpts[value]){
+
+			var radioLabel = document.createElement('label');
+			radioLabel.textContent = key; 
+
+			oinput = document.createElement("input")
+
+			oinput.setAttribute("type","radio");
+			oinput.setAttribute("name","dateOpt");
+			oinput.setAttribute("id","dateOpt_"+key);
+			oinput.setAttribute("value",key);
+
+			oinput.setAttribute("onchange","changeWords(this.value)")
+			radioLabel.setAttribute("for","dateOpt_"+key);
+			dateOpt.appendChild(oinput);
+			dateOpt.appendChild(radioLabel);
+        }	
+		district=value
+
+	}
+
+
+		function changeWords(value){
+			wordStr=wordOpts[district][value]
+			initWords()
+		}
+
+
+
+
+
+		function initWords(){
+
+			if(trainType=="listen"){
+				words=[];
+				for(var i1=0;i1<wordStr.length;i1++){
+					words.push(wordStr[i1]["en"])
+				}
+
+
+				 const wordContainer = document.getElementById("word-container");
+				 wordContainer.innerHTML=""
+				 index = 0;
+				 resetSpeaking()
+				 timerId=0;
+				 audioArr.length=0
+
+				let tr=null;
+				for(let i1=0;i1<words.length;i1++){
+					
+					if((i1%4)==0){
+						 tr = document.createElement("tr")
+						 wordContainer.appendChild(tr);
+					}
+					word=words[i1]
+					const td = document.createElement("td")
+					td.textContent = word;
+					td.className = "word";
+					td.id = "word-" + i1;
+					td.addEventListener("click", ()=>{
+						resetSpeaking();
+						index = i1;
+						startSpeaking();
+					});
+					tr.appendChild(td);
+
+	//				audio1= new Audio("https://dict.youdao.com/dictvoice?audio="+word+"&type=1")
+					
+					if(global_config[selectedTopic]["audioPath"].startsWith("http")){
+						audio1= new Audio(global_config[selectedTopic]["audioPath"]+words[i1])
+					}else{
+						audio1= new Audio(global_config[selectedTopic]["audioPath"]+words[i1]+".mp3")
+					}
+					
+					audio1.load()
+					audioArr.push(audio1)
+
+				}
+				refreshTitle()				
+
+			}else if(trainType=="translate"){
+
+				 const wordContainer = document.getElementById("word-container");
+				 wordContainer.innerHTML=""
+
+				 var language=document.getElementById("language").getAttribute("language");
+				 
+
+				for(let i1=0;i1<wordStr.length;i1++){
+					var wordId=i1+1
+
+					tr = document.createElement("tr")
+					tr.id = "word-" + i1;
+					wordContainer.appendChild(tr);
+	
+					enWord=wordStr[i1]["en"]
+					const td = document.createElement("td")
+					td.textContent = wordId+" "+enWord;
+					td.setAttribute("type","en")
+					if(language=="en"){
+						td.className = "t-word";
+					}else{
+						td.className = "vanishWord";
+					}
+
+					tr.appendChild(td);
+
+
+					chWord=wordStr[i1]["ch"]
+					const chTd = document.createElement("td")
+					chTd.textContent = wordId+" "+chWord;
+					chTd.setAttribute("type","ch")
+					if(language=="ch"){
+						chTd.className = "t-word";
+					}else{
+						chTd.className = "vanishWord";
+					}
+					tr.appendChild(chTd);
+
+					tr.setAttribute("onClick","unmask(this.id)")
+
+
+				}
+
+
+			}
+
+
+		}
+
+		function nextIndex(){
+			var icer=1
+			var nextIndex=index+icer
+			if(nextIndex < audioArr.length){
+				return nextIndex
+			}else{
+				nextIndex=(index%icer)+1
+				if(nextIndex==icer){
+					return -1
+				}
+			}
+
+		}
+
+
+		function speakNextWord(){
+            
+			if(global_config[selectedTopic]["type"]=="W"){
+				for(i1=0;i1<words.length;i1++){
+					document.getElementById("word-"+i1).classList.remove("highlight");
+				}
+				document.getElementById("word-"+index).classList.add("highlight");
+				audioArr[index].play()
+				refreshTitle()
+
+				var nextindex=nextIndex()
+				if(nextindex!=-1){
+					index=nextindex
+				}
+			}else if(global_config[selectedTopic]["type"]=="P"){
+					for(i1=0;i1<audioArr.length;i1++){
+						document.getElementById("en-"+i1).classList.remove("highlight");
+						document.getElementById("ch-"+i1).classList.remove("highlight");
+					}
+					document.getElementById("en-"+index).classList.add("highlight");
+					document.getElementById("ch-"+index).classList.add("highlight");
+					audioArr[index].play()
+					refreshTitle()
+
+					var nextindex=nextIndex()
+					if(nextindex!=-1){
+						index=nextindex
+					}
+
+			}
+		}
+
+		function startSpeaking(){
+			if(global_config[selectedTopic]["type"]=="W"){
+				let inputs=document.getElementsByName("timeSpan")
+				let timeSpan=parseInt(document.getElementById("timeSpan_b").getAttribute("speed"))
+
+				if(index <words.length){
+					timerId =setInterval("speakNextWord();",timeSpan)
+				}	
+			}else if(global_config[selectedTopic]["type"]=="P"){
+
+				isContinue=true
+				if(index <audioArr.length){
+					timerId =setTimeout("speakNextWord();",timeSpan)
+				}
+
+
+			}
+
+		}
+
+		function pauseSpeaking(){
+			if(global_config[selectedTopic]["type"]=="W"){
+				if(timerId!=0){
+					clearInterval(timerId);
+					timerId=0;
+				}
+			}else if(global_config[selectedTopic]["type"]=="P"){
+				if(timerId!=0){
+					clearTimeout(timerId);
+					timerId=0;
+					index=-1
+				}	
+			}
+		}
+
+		function resetSpeaking(){
+			if(global_config[selectedTopic]["type"]=="W"){
+				if(timerId!=0){
+					clearInterval(timerId);
+					timerId=0;
+				}
+
+				index = 0;
+			}else if(global_config[selectedTopic]["type"]=="P"){
+				if(timerId!=0){
+					clearTimeout(timerId);
+					timerId=0;
+				}
+				index = 0;
+			}
+
+		}
+
+
+     function changeSpeed(){
+		var speed=document.getElementById("timeSpan_b").getAttribute("speed")
+
+		if(speed=="2000"){
+			document.getElementById("timeSpan_b").setAttribute("speed","2500")
+			document.getElementById("timeSpan_b").innerText="2500s"
+		}else if(speed=="2500"){
+			document.getElementById("timeSpan_b").setAttribute("speed","3000")
+			document.getElementById("timeSpan_b").innerText="3000s"
+		}else if(speed=="3000"){
+			document.getElementById("timeSpan_b").setAttribute("speed","2000")
+			document.getElementById("timeSpan_b").innerText="2000s"			
+		}
+
+     }
+
+
+
+
+     function changeLanguage(){
+		if(trainType=="translate"){
+
+			var tds = document.getElementById("word-container").getElementsByTagName("td");
+
+			var language=document.getElementById("language").getAttribute("language")
+
+			if(language=="en"){
+				document.getElementById("language").setAttribute("language","ch")
+				document.getElementById("language").innerText="ch"
+
+				for(let i1=0;i1<tds.length;i1++){
+					
+					if(tds[i1].getAttribute("type")=="en"){
+						tds[i1].className="vanishWord"
+					}else{
+						tds[i1].className="t-word"
+					}
+				}
+
+			}else if(language=="ch"){
+				document.getElementById("language").setAttribute("language","en")
+				document.getElementById("language").innerText="en"
+
+				for(let i1=0;i1<tds.length;i1++){
+					
+					if(tds[i1].getAttribute("type")=="ch"){
+						tds[i1].className="vanishWord"
+					}else{
+						tds[i1].className="t-word"
+					}
+				}
+
+			}			
+		}
+
+     }
+
+
+	 function fold(){
+
+		 if(global_config[selectedTopic]["type"]=="W"){
+			if(document.getElementById("fold1").getAttribute("status")=="Fold"){
+				document.getElementById("fold1").innerText="Unfold"
+				document.getElementById("fold1").setAttribute("status","Unfold")
+				document.getElementById("timeSpan").classList.add("conceal");
+				document.getElementById("districtSpan1").classList.add("conceal");
+				document.getElementById("dateOpt").classList.add("conceal");
+			}else if(document.getElementById("fold1").getAttribute("status")=="Unfold"){
+				document.getElementById("fold1").innerText="Fold"
+				document.getElementById("fold1").setAttribute("status","Fold")
+				document.getElementById("timeSpan").classList.remove("conceal");
+				document.getElementById("districtSpan1").classList.remove("conceal");
+				document.getElementById("dateOpt").classList.remove("conceal");			
+			}			
+		 }else if(global_config[selectedTopic]["type"]=="P"){
+			if(document.getElementById("fold2").innerText=="Fold"){
+				document.getElementById("fold2").innerText="Unfold"
+				document.getElementById("concealSpan").classList.add("conceal");
+				document.getElementById("districtSpan2").classList.add("conceal");
+				document.getElementById("lessonOpt").classList.add("conceal");
+			}else if(document.getElementById("fold2").innerText=="Unfold"){
+				document.getElementById("fold2").innerText="Fold"
+				document.getElementById("concealSpan").classList.remove("conceal");
+				document.getElementById("districtSpan2").classList.remove("conceal");
+				document.getElementById("lessonOpt").classList.remove("conceal");			
+			}
+		 }
+
+	}
+
+
+	function refreshTitle(){
+		if(global_config[selectedTopic]["type"]=="W"){
+			document.getElementById("fold1").innerText=(index+1)+"/"+audioArr.length
+		}else if(global_config[selectedTopic]["type"]=="P"){
+			document.getElementById("fold2").innerText=(index+1)+"/"+audioArr.length
+		}
+	}
+
+
+	function initLessonOpt(value){
+		var arr=[]
+		if("D1"==value){
+			arr=[1,2,3,4,5,6,7,8,9,10]
+		}else if("D2"==value){
+			arr=[11,12,13,14,15,16,17,18,19,20]
+		}else if("D3"==value){
+			arr=[21,22,23,24,25,26,27,28,29,30]
+		}else if("D4"==value){
+			arr=[31,32,33,34,35,36,37,38,39,40]
+		}else if("D5"==value){
+			arr=[41,42,43,44,45,46,47,48,49,50]
+		}else if("D6"==value){
+			arr=[51,52,53,54,55,56,57,58,59,60]
+		}
+
+		for(var i1=1;i1<=60;i1++){
+			document.getElementById("label_lesson_"+i1).setAttribute("style","display:none");
+			document.getElementById("lesson_"+i1).setAttribute("style","display:none");
+		}
+
+		for(var i1=0;i1<arr.length;i1++){
+			document.getElementById("label_lesson_"+arr[i1]).setAttribute("style","display:");
+			document.getElementById("lesson_"+arr[i1]).setAttribute("style","display:");
+		}
+
+	}
+
+
+	function initContent(value){
+		 const wordContainer = document.getElementById("word-container");
+		 wordContainer.innerHTML=""
+
+
+		 if(typeof wordOpts[value]=== "undefined"){
+			
+		 }else{
+
+
+			let tr=null;
+			audioArr.length=0
+			let timeSpan=500
+			for(let i1=0;i1<wordOpts[value].length;i1++){
+				
+
+				en=wordOpts[value][i1].en
+				ch=wordOpts[value][i1].ch
+				s_audio=wordOpts[value][i1].audio
+			
+					tr = document.createElement("tr")
+					wordContainer.appendChild(tr);
+
+					var td = document.createElement("td")
+					td.textContent = en;
+					td.className = "word";
+					td.id = "en-" + i1;
+					td.s_audio = s_audio;
+					td.setAttribute("onClick","reveal(this.id)")
+
+					td.addEventListener("click", ()=>{
+						resetSpeaking();
+						index = i1;
+						startSpeaking();
+					});
+
+					tr.appendChild(td);
+
+
+
+					tr = document.createElement("tr")
+					wordContainer.appendChild(tr);
+
+					 td = document.createElement("td")
+					td.textContent = ch;
+					td.className = "word";
+					td.id = "ch-" + i1;
+					td.s_audio = s_audio;
+					td.setAttribute("onClick","reveal(this.id)")
+
+					td.addEventListener("click", ()=>{
+						resetSpeaking();
+						index = i1;
+						startSpeaking();
+					});
+
+					tr.appendChild(td);
+
+					audio1= new Audio(global_config[selectedTopic]["audioPath"]+s_audio+".mp3")
+
+
+
+					audio1.addEventListener('ended', function() {
+						
+						if((this.aid+1)==index){
+						timerId=setTimeout(() => {
+						  speakNextWord()
+						  }, timeSpan);	
+						}
+
+
+					});
+					
+					audio1.aid=i1
+					audio1.load()
+					audioArr.push(audio1)
+
+			}
+
+			refreshTitle()
+			changeConceal(concealType)
+		 }
+
+	}
+
+
+	function jumpTo(value){
+		if(value!="XXX"){
+			document.getElementById("audioPlayer").currentTime=parseInt(value);
+		}
+
+	}
+
+
+	function jumpBack(){
+		const audioPlayer = document.getElementById("audioPlayer")
+		if(audioPlayer.currentTime -5 >= 0){
+			audioPlayer.currentTime -= 5
+		}else{
+			audioPlayer.currentTime=0
+		}
+	}
+
+
+	function jumpForward(){
+		const audioPlayer = document.getElementById("audioPlayer")
+		if(audioPlayer.currentTime +5 <= audioPlayer.duration){
+			audioPlayer.currentTime += 5
+		}else{
+			audioPlayer.currentTime=audioPlayer.duration
+		}
+	}
+
+	function changeConceal(value){
+		tds=document.getElementById("word-container").getElementsByTagName("td");
+
+		for (var i1=0;i1<tds.length; i1++){
+			tds[i1].classList.remove("conceal");
+			if(value=="CH"){
+				if(tds[i1].id.startsWith("en-")){
+					tds[i1].classList.add("conceal");
+				}
+			}else if(value=="EN"){
+				if(tds[i1].id.startsWith("ch-")){
+					tds[i1].classList.add("conceal");
+				}
+			}else if(value=="CH/EN"){
+			}
+		}
+	}
+
+	function reveal(id){
+
+		if(actAsReveal=="true"){
+			id=id.split("-")[1]
+			if(concealType=="CH/EN"){
+				
+			}else if(concealType=="CH"){
+				var classList=document.getElementById("en-"+id).getAttribute("class");
+				if(classList.includes("conceal")){
+					document.getElementById("en-"+id).classList.remove("conceal");
+				}else{
+					document.getElementById("en-"+id).classList.add("conceal");
+				}
+				
+			}else if(concealType=="EN"){
+
+				var classList=document.getElementById("ch-"+id).getAttribute("class");
+				if(classList.includes("conceal")){
+					document.getElementById("ch-"+id).classList.remove("conceal");
+				}else{
+					document.getElementById("ch-"+id).classList.add("conceal");
+				}
+			}	
+		}else{
+			
+		}
+
+
+		
+
+	}
+
+
+
+	function f_return(){
+		if(global_config[selectedTopic]["type"]=="W"){
+			pauseSpeaking()
+			timerId=0;
+			wordOpts={}
+			wordStr=[]
+			words=[]
+			index=0
+			
+
+			const wordContainer = document.getElementById("word-container");
+			wordContainer.innerHTML=""
+
+			document.getElementById("introductory_index").classList.remove("conceal");
+			document.getElementById("train_page").classList.add("conceal");
+			document.getElementById("fix1").classList.add("conceal");
+
+		}else if(global_config[selectedTopic]["type"]=="P"){
+
+
+			audioArr=[]
+			concealType=""
+
+			const wordContainer = document.getElementById("word-container");
+			wordContainer.innerHTML=""
+
+			document.getElementById("introductory_index").classList.remove("conceal");
+			document.getElementById("train_page").classList.add("conceal");
+			document.getElementById("fix2").classList.add("conceal");
+
+		}
+	}
+
+
+	function downloadConfig(){
+		const textToWrite = "global_config="+JSON.stringify(global_config);
+		const textFileAsBlob = new Blob([textToWrite], {type:'text/plain'});
+		const downloadLink = document.createElement('a');
+		downloadLink.download = 'config.json';
+		const url = URL.createObjectURL(textFileAsBlob);
+		downloadLink.href = url;
+		downloadLink.click();
+		URL.revokeObjectURL(url); 
+	}
+
+
+
+	function setConfig_default(){
+		document.getElementById("select_config_file").classList.add("conceal");
+
+		initPage();
+	}
+
+	function setConfig(){
+		const fileInput = document.getElementById('select_config_file_input1');
+		const file = fileInput.files[0]; 
+		if (!file) {
+			alert('please select a file!');
+			return;
+		}
+		const reader = new FileReader(); 
+		reader.onload = function(e) { 
+			const content = e.target.result.substring("global_config".length+1); 
+			global_config = JSON.parse(content); 
+			document.getElementById("select_config_file").classList.add("conceal");
+			initPage();
+		};
+		reader.readAsText(file); 
+	}
+
+
+	function openConsole(){
+		document.getElementById("console_div").classList.remove("conceal");
+		document.getElementById("introductory_index").classList.add("conceal");
+	}
+
+	function openTextEditDiv(){
+		document.getElementById("text_edit_div").classList.remove("conceal");
+		document.getElementById("introductory_index").classList.add("conceal");
+	}
+
+
+	function unmask(wid){
+
+        var otr=document.getElementById(wid);
+        var language=document.getElementById("language").getAttribute("language")
+		var tds=otr.getElementsByTagName("td");
+
+		if(language=="en"){
+				for(let i1=0;i1<tds.length;i1++){
+					if(tds[i1].getAttribute("type")=="en"){
+						tds[i1].className="t-word"
+					}else{
+						if(tds[i1].className=="vanishWord"){
+							tds[i1].className="t-word"
+						}else{
+							tds[i1].className="vanishWord"
+						}
+						
+					}
+				}
+		}else{
+				for(let i1=0;i1<tds.length;i1++){
+					if(tds[i1].getAttribute("type")=="ch"){
+						tds[i1].className="t-word"
+					}else{
+						if(tds[i1].className=="vanishWord"){
+							tds[i1].className="t-word"
+						}else{
+							tds[i1].className="vanishWord"
+						}
+						
+					}
+				}
+		}
+
+	}
+
+
+
+	function returnCommand(){
+		document.getElementById("console_div").classList.add("conceal");
+		document.getElementById("text_edit_div").classList.add("conceal");
+		document.getElementById("introductory_index").classList.remove("conceal");
+
+		initPage()
+	}
+
+	function switchCommand(){
+
+		if(document.getElementById("console_div_h1").innerText=="script"){
+			document.getElementById("console_div_h1").innerText="respond"
+			document.getElementById("console_div_textarea_1").classList.add("conceal");
+			document.getElementById("console_div_textarea_2").classList.remove("conceal");
+		}else{
+			document.getElementById("console_div_h1").innerText="script"
+			document.getElementById("console_div_textarea_1").classList.remove("conceal");
+			document.getElementById("console_div_textarea_2").classList.add("conceal");
+		}
+
+
+	}
+
+	function b1(){
+		document.getElementById("text_edit_div_textarea_1").value=document.getElementById("text_edit_div_textarea_1").value.replaceAll(" ",",");
+	}
+
+	function b2(){
+
+		var beg=parseInt(document.getElementById("text_edit_div_textarea_1").value.split(",")[0]);
+		var end=parseInt(document.getElementById("text_edit_div_textarea_1").value.split(",")[1]);
+
+		var str=""
+		for(var i1=beg;i1<=end;i1++){
+			str=str+i1
+			if(i1!=end){
+				str=str+","
+			}
+		}
+
+		document.getElementById("text_edit_div_textarea_1").value=str;
+	}
+
+
+
+function cloneNewObj(type,obj){
+	if(type=="W"){
+		return {"en":obj["en"],"ch":obj["ch"]}
+	}else if(type=="P"){
+		return {"en":obj["en"],"ch":obj["ch"],"audio":obj["audio"]}
+	}
+}
+
+	function executeCommand(){
+		var arr=document.getElementById("console_div_textarea_1").value.split("\n");
+//clear
+//push ok
+//pop
+//src ok
+//target
+//delete ok
+//listStock ok
+//detailStock ok
+// create old46 W 旧四六级 700  ok
+// update old46 priority 700  ok
+//shuf
+//get old46 audioPath
+//man ok
+//常用按钮 
+
+		var tempWordList=[];
+		var val=""
+		document.getElementById("console_div_textarea_2").value=""
+		var srcId1="";
+		var srcId2="";
+		var srcId3="";
+
+		var targetId1="";
+		var targetId2="";
+		var targetId3="";
+
+
+
+		for(var i1=0;i1<arr.length;i1++){
+			var command=arr[i1];
+			if(!command.startsWith("#")){
+				if(command.startsWith("clear")){
+					tempWordList=[];
+				}else if(command.startsWith("push")){
+					var wordlArr=[];
+					if(global_config[srcId1]["type"]=="W"){
+						wordlArr=global_config[srcId1]["context"][srcId2][srcId3];
+					}else if(global_config[srcId1]["type"]=="P"){
+						wordlArr=global_config[srcId1]["context"][srcId2]
+					}
+
+						if(command.split(" ")[1]=="*"){
+							for (var i2=0;i2<wordlArr.length;i2++){
+								tempWordList.push(cloneNewObj(global_config[srcId1]["type"],wordlArr[i2]));
+							}
+						}else{
+							for (var i2=0;i2<command.split(" ")[1].split(",").length;i2++){
+								var wordIndex=parseInt(command.split(" ")[1].split(",")[i2])
+								tempWordList.push(cloneNewObj(global_config[srcId1]["type"],wordlArr[wordIndex-1]));
+							}
+						}
+					
+
+				}else if(command.startsWith("pop")){
+					var sub_arr=[]
+					for(var i2=0;i2<tempWordList.length;i2++){
+						sub_arr.push(tempWordList[i2])
+					}
+					
+					let targetArr=[];
+					if(global_config[targetId1]["type"]=="W"){
+						targetArr=global_config[targetId1]["context"][targetId2][targetId3]
+
+					}else if(global_config[targetId1]["type"]=="P"){
+						targetArr=global_config[targetId1]["context"][targetId2]
+					}
+
+						if(targetArr.length>0&&sub_arr.length>0){
+							for(var i2=0;i2<sub_arr.length;i2++){
+								targetArr.push(sub_arr[i2])
+							}
+						}else if(targetArr.length==0&&sub_arr.length>0){
+							for(var i2=0;i2<sub_arr.length;i2++){
+								targetArr.push(sub_arr[i2])
+							}
+						}
+					
+
+				}else if(command.startsWith("src")){
+					srcId1=command.split(" ")[1]
+					srcId2=command.split(" ")[2]
+					if(command.split(" ").length>=4){
+						srcId3=command.split(" ")[3]
+					}else{
+						srcId3=""
+					}
+					
+					if(global_config[srcId1]["type"]=="W"){
+						if( !global_config[srcId1]["context"].hasOwnProperty(srcId2)){
+							global_config[srcId1]["context"][srcId2]={};
+						}
+
+						if( !global_config[srcId1]["context"][srcId2].hasOwnProperty(srcId3)){
+							global_config[srcId1]["context"][srcId2][srcId3]=[];
+						}
+					}else if(global_config[srcId1]["type"]=="P"){
+						if(!global_config[srcId1]["context"].hasOwnProperty(srcId2)){
+							global_config[srcId1]["context"][srcId2]=[];
+						}
+					}
+
+
+				}else if(command.startsWith("target")){
+					targetId1=command.split(" ")[1]
+					targetId2=command.split(" ")[2]
+					if(command.split(" ").length>=4){
+						targetId3=command.split(" ")[3]
+					}else{
+						targetId3=""
+					}
+					if(global_config[targetId1]["type"]=="W"){
+						if(!global_config[targetId1]["context"].hasOwnProperty(targetId2)){
+							global_config[targetId1]["context"][targetId2]={};
+						}
+
+						if( !global_config[targetId1]["context"][targetId2].hasOwnProperty(targetId3)){
+							global_config[targetId1]["context"][targetId2][targetId3]=[];
+						}
+					}else if (global_config[targetId1]["type"]=="P") {
+						if(!global_config[targetId1]["context"].hasOwnProperty(targetId2)){
+							global_config[targetId1]["context"][targetId2]=[];
+						}	
+					}
+
+
+				}else if(command.startsWith("delete")){
+
+					var id1="XXX"
+					var id2="XXX"
+					var id3="XXX"
+
+					if(command.split(" ").length==4){
+						id1=command.split(" ")[1]
+						id2=command.split(" ")[2]
+						id3=command.split(" ")[3]
+
+						if( !global_config[id1]["context"].hasOwnProperty(id2)){
+							global_config[id1]["context"][id2]={};
+						}
+
+						if( !global_config[id1]["context"][id2].hasOwnProperty(id3)){
+							global_config[id1]["context"][id2][id3]=[];
+						}
+
+						delete global_config[id1]["context"][id2][id3];
+
+					}else if(command.split(" ").length==3){
+						id1=command.split(" ")[1]
+						id2=command.split(" ")[2]
+
+						if( !global_config[id1]["context"].hasOwnProperty(id2)){
+							global_config[id1]["context"][id2]={};
+						}
+
+						delete global_config[id1]["context"][id2];
+					}else if(command.split(" ").length==2){
+						id1=command.split(" ")[1]
+						delete global_config[id1];
+					}
+
+					
+				}else if(command.startsWith("listStock")){
+					var str=""
+					for (let key in global_config) {
+						str=str+key
+						str=str+"\n"
+					}
+					document.getElementById("console_div_textarea_2").value=document.getElementById("console_div_textarea_2").value+str
+				}else if(command.startsWith("detailStock")){
+
+					if(command.split(" ").length==3){
+						id1=command.split(" ")[1]
+						id2=command.split(" ")[2]
+
+						str=""
+						for (let key in global_config[id1]["context"][id2]) {
+							str=str+","+key
+						}
+
+						document.getElementById("console_div_textarea_2").value=document.getElementById("console_div_textarea_2").value+str
+
+					}else if(command.split(" ").length==2){
+						id1=command.split(" ")[1]
+
+						str=""
+						for (let key in global_config[id1]["context"]) {
+							str=str+","+key
+						}
+						document.getElementById("console_div_textarea_2").value=document.getElementById("console_div_textarea_2").value+str
+					}
+
+				}else if(command.startsWith("create")){
+
+					var key=command.split(" ")[1]
+					var type=command.split(" ")[2]
+					var title=command.split(" ")[3]
+					var priority=command.split(" ")[4]
+					global_config[key]={}
+					global_config[key]["context"]={}
+					global_config[key]["type"]=type
+					global_config[key]["title"]=title
+					global_config[key]["priority"]=priority
+
+				}else if(command.startsWith("update")){
+
+					if(command.split(" ").length==4){
+						var key=command.split(" ")[1]
+						var attribute=command.split(" ")[2]
+						var value=command.split(" ")[3]
+						global_config[key][attribute]=value
+					}else{
+						var key=command.split(" ")[1]
+						var attribute=command.split(" ")[2]
+						global_config[key][attribute]=val
+					}
+				}else if(command.startsWith("shuf")){
+					tempWordList=shuffleArray(tempWordList)
+				}else if(command.startsWith("get")){
+					var key=command.split(" ")[1]
+					var attribute=command.split(" ")[2]
+					val=global_config[key][attribute]
+				}else if(command.startsWith("man")){
+					str="clear,push,pop,src,target,delete,listStock,detailStock,create,update,shuf,get,man"
+					document.getElementById("console_div_textarea_2").value=document.getElementById("console_div_textarea_2").value+str
+				}
+
+			}
+			
+		}
+
+		downloadConfig()
+	}
+
+
+
+
+function shuffleArray(array) {
+    let len = array.length;
+    while (len > 0) {
+        let randomIndex = Math.floor(Math.random() * len);
+        [array[len - 1], array[randomIndex]] = [array[randomIndex], array[len - 1]];
+        len--;
+    }
+    return array;
+}
+
+
+
+
+
+
+
+</script>
+
+
+</body>
